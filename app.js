@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * اسم المشروع: متجر Nova Shopping الإلكتروني الفاخر
+ * اسم المشروع: متجر Rayan Shopping الإلكتروني الفاخر
  * الملف: app.js
  * الوصف: المحرك البرمجي المسؤول عن إدارة حالة التطبيق وعرض تفاصيل المنتجات
  * وجلب ومعالجة المنتجات من ملف Excel وإدارة واجهة الشحن والتوصيل الجزائري.
@@ -13,7 +13,7 @@
 
 const AppState = {
     config: {
-        storeName: "Nova Shopping",
+        storeName: "Rayan Shopping",
         currency: "د.ج",
         excelFilePath: "products.xlsx", // ملف Excel الخاص بك (ضعه بنفس المجلد)
         sheetJsUrl: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
@@ -382,7 +382,7 @@ class ProductManager {
         }
 
         try {
-            sessionStorage.setItem("nova_shopping_order", JSON.stringify({
+            sessionStorage.setItem("rayan_shopping_order", JSON.stringify({
                 id: product.id,
                 name: product.name,
                 price: product.price,
@@ -485,7 +485,7 @@ class ProductManager {
 
     loadOrderFromStorage() {
         try {
-            const stored = sessionStorage.getItem("nova_shopping_order");
+            const stored = sessionStorage.getItem("rayan_shopping_order");
             AppState.state.order = stored ? JSON.parse(stored) : null;
         } catch (e) {
             AppState.state.order = null;
@@ -495,7 +495,7 @@ class ProductManager {
     saveOrderToStorage() {
         try {
             if (AppState.state.order) {
-                sessionStorage.setItem("nova_shopping_order", JSON.stringify(AppState.state.order));
+                sessionStorage.setItem("rayan_shopping_order", JSON.stringify(AppState.state.order));
             }
         } catch (e) {
             console.error("فشل حفظ بيانات الطلب:", e);
@@ -512,7 +512,7 @@ class ProductManager {
     clearOrder() {
         AppState.state.order = null;
         try {
-            sessionStorage.removeItem("nova_shopping_order");
+            sessionStorage.removeItem("rayan_shopping_order");
         } catch (e) { /* تجاهل */ }
     }
 

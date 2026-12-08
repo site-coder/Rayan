@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * اسم المشروع: متجر Nova Shopping الإلكتروني الفاخر
+ * اسم المشروع: متجر Rayan Shopping الإلكتروني الفاخر
  * الملف: web3forms.js
  * الوصف: المحرك السحابي المسؤول عن معالجة وإرسال طلبات العملاء إلى خدمة
  * Web3Forms API مع الحفاظ على بقاء العميل والتحقق الصارم من الحقول.
@@ -91,7 +91,7 @@ class Web3FormsHandler {
             return AppState.state.order;
         }
         try {
-            const stored = sessionStorage.getItem("nova_shopping_order");
+            const stored = sessionStorage.getItem("rayan_shopping_order");
             return stored ? JSON.parse(stored) : null;
         } catch (e) {
             return null;
@@ -164,7 +164,7 @@ class Web3FormsHandler {
         return {
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: `طلب شراء جديد من: ${data.firstName} ${data.lastName} (${data.wilaya})`,
-            from_name: "متجر Nova Shopping الفاخر",
+            from_name: "متجر Rayan Shopping الفاخر",
             "الاسم الأول": data.firstName,
             "اللقب": data.lastName,
             "رقم الهاتف": data.phone,
@@ -216,7 +216,7 @@ class Web3FormsHandler {
         if (window.ProductRepository && typeof window.ProductRepository.clearOrder === 'function') {
             window.ProductRepository.clearOrder();
         } else {
-            try { sessionStorage.removeItem("nova_shopping_order"); } catch (e) { /* تجاهل */ }
+            try { sessionStorage.removeItem("rayan_shopping_order"); } catch (e) { /* تجاهل */ }
         }
     }
 }
