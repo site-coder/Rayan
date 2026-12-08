@@ -14,10 +14,10 @@
 const AppState = {
     config: {
         // ==================================================================
-        // رقم واتساب الخاص بالمتجر (بالصيغة الدولية، بدون + أو مسافات أو أصفار)
-        // عدّل الرقم هنا فقط: يتغير تلقائياً في زر الطلب وزر التواصل في الرئيسية
+        // إعدادات بوت تيليجرام لاستقبال الطلبات (عدّلها هنا فقط)
         // ==================================================================
-        whatsappNumber: "213553546814",
+        telegramBotToken: "9032173800:AAEILDyI0XrzmxmMSp5lNvHY4R85uQZ5nGs",
+        telegramChatId: "8092363413",
         storeName: "Rayan Shopping",
         currency: "د.ج",
         excelFilePath: "products.xlsx", // ملف Excel الخاص بك (ضعه بنفس المجلد)
@@ -565,11 +565,6 @@ class ProductManager {
 window.ProductRepository = new ProductManager();
 
 document.addEventListener("DOMContentLoaded", async () => {
-    // ربط أزرار واتساب الثابتة بالرقم المركزي (AppState.config.whatsappNumber)
-    document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
-        link.href = `https://wa.me/${AppState.config.whatsappNumber}`;
-    });
-
     // تفعيل المحرك التلقائي بناءً على الصفحة المفتوحة حالياً
     if (document.getElementById('products-dynamic-grid')) {
         await window.ProductRepository.init();
