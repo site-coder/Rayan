@@ -11,7 +11,7 @@
 
 "use strict";
 
-const WEB3FORMS_ACCESS_KEY = "de50c293-b2a7-4fab-b879-b0ca1e17d4e5";
+const WEB3FORMS_ACCESS_KEY = "4e661fe6-7e96-4680-bd63-d4de95524edd";
 
 class Web3FormsHandler {
     constructor() {

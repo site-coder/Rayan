@@ -1472,3 +1472,8 @@ i[class*="fa-"] {
         max-height: 88vh;
     }
 }
+
+.contact-card.whatsapp { border: 1px solid rgba(37, 211, 102, 0.2); }
+.contact-card.whatsapp .contact-icon { background-color: rgba(37, 211, 102, 0.08); border: 1px solid rgba(37, 211, 102, 0.25); color: #25D366; font-size: 24px; }
+.fa-whatsapp::before { content: "✆"; }
+.contact-channels { display: flex; flex-direction: column; gap: 12px; }
