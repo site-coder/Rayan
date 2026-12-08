@@ -80,7 +80,7 @@ class Web3FormsHandler {
 
         } catch (error) {
             console.error("خطأ أثناء الإرسال لـ Web3Forms:", error);
-            this.showToast("حدث خطأ غير متوقع أثناء إرسال الطلب. يرجى مراجعة الاتصال والمحاولة مجدداً.", "warning");
+            this.showToast("حدث خطأ غير متوقع أثناء إرسال الطلب. يرجى المحاولة مجدداً. (" + error.message + ")", "warning");
         } finally {
             this.setLoadingState(false);
         }
@@ -132,6 +132,11 @@ class Web3FormsHandler {
 
         if (!data.wilaya) {
             this.showToast("يرجى تحديد ولاية الشحن.", "warning");
+            return false;
+        }
+
+        if (AppState.wilayas.find(w => w.name === data.wilaya)?.home === null) {
+            this.showToast("عذراً، التوصيل غير متوفر حالياً لهذه الولاية.", "warning");
             return false;
         }
 
